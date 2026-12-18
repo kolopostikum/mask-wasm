@@ -68,6 +68,19 @@
   }
   #gate[hidden] { display: none; }
   #gate button { font-size: 16px; padding: 14px 18px; }
+  #help {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 78px;
+    max-width: 640px;
+    background: #110d0d;
+    color: #f0d2cb;
+    border: 1px solid #7a3434;
+    padding: 12px 14px;
+  }
+  #help[hidden] { display: none; }
+  #help b { color: #f3efe8; }
 </style>
 </head>
 <body>
@@ -77,7 +90,13 @@
   <input id="line" placeholder="PRESENT DAY. PRESENT TIME." autocomplete="off" spellcheck="false">
   <button id="say" type="button">say</button>
   <button id="face" type="button">череп</button>
+  <button id="helpbtn" type="button">-help</button>
 </footer>
+<div id="help" hidden>
+  <div><b>-help</b></div>
+  <div>v вид · d дизер черепа · m режим · z зум · a звук · r нейтраль · f лицо</div>
+  <div>Строка внизу печатается как say. Курсор над холстом ведёт зрачки.</div>
+</div>
 <div id="status"></div>
 <div id="gate"><button id="arm" type="button">включить голос</button></div>
 <script type="module" src="./app.js"></script>

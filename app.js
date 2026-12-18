@@ -7,6 +7,8 @@ const statusEl = document.getElementById("status");
 const lineEl = document.getElementById("line");
 const sayBtn = document.getElementById("say");
 const faceBtn = document.getElementById("face");
+const helpBtn = document.getElementById("helpbtn");
+const helpEl = document.getElementById("help");
 const gate = document.getElementById("gate");
 const ctx2d = canvas.getContext("2d", { alpha: false });
 
@@ -313,13 +315,23 @@ lineEl.addEventListener("keydown", (event) => {
     say();
   }
 });
+function toggleHelp() {
+  helpEl.hidden = !helpEl.hidden;
+}
+
 document.getElementById("arm").addEventListener("click", dismissGate);
+helpBtn.addEventListener("click", toggleHelp);
 
 window.addEventListener("keydown", (event) => {
   if (event.target === lineEl) return;
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   const key = event.key.length === 1 ? event.key : "";
   if (!key) return;
+  if (key === "h" || key === "H" || key === "?") {
+    event.preventDefault();
+    toggleHelp();
+    return;
+  }
   if (key === "f" || key === "F") {
     event.preventDefault();
     dismissGate();
