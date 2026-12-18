@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mask</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #070708;
+    color: #d8d2cb;
+    font: 14px/1.45 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  body { display: flex; flex-direction: column; min-height: 100%; }
+  canvas {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: block;
+    background: #000;
+    cursor: crosshair;
+  }
+  #sub {
+    min-height: 2.8em;
+    padding: 10px 14px 0;
+    color: #f3efe8;
+    white-space: pre-wrap;
+  }
+  footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    background: #110d0d;
+    color: #f4f1ec;
+    border: 1px solid #6a2a2a;
+    padding: 7px 8px;
+    font: inherit;
+  }
+  button {
+    background: #160f0f;
+    color: #f0d2cb;
+    border: 1px solid #7a3434;
+    padding: 7px 10px;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: #241414; }
+  #status {
+    color: #8e8a86;
+    padding: 0 14px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #gate {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  #gate[hidden] { display: none; }
+  #gate button { font-size: 16px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="sub"></div>
+<footer>
+  <input id="line" placeholder="PRESENT DAY. PRESENT TIME." autocomplete="off" spellcheck="false">
+  <button id="say" type="button">say</button>
+  <button id="face" type="button">череп</button>
+</footer>
+<div id="status"></div>
+<div id="gate"><button id="arm" type="button">включить голос</button></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/mask.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=3600
+
+/mask.js
+  Cache-Control: public, max-age=3600
