@@ -281,9 +281,45 @@ function dismissGate() {
   armAudio().catch(() => {});
 }
 
+function toggleFace() {
+  dismissGate();
+  lain = !lain;
+  api.face(lain ? 1 : 0);
+  faceBtn.textContent = lain ? "лэйн" : "череп";
+  fit();
+}
+
+function runSayCommand(text) {
+  const cmd = text.trim().toLowerCase();
+  if (cmd === "-help" || cmd === "-h" || cmd === "--help") {
+    helpEl.hidden = false;
+    return true;
+  }
+  if (cmd === "-f") {
+    toggleFace();
+    return true;
+  }
+  const key = {
+    "-v": "v",
+    "-d": "d",
+    "-m": "m",
+    "-z": "z",
+    "-a": "a",
+    "-r": "r"
+  }[cmd];
+  if (!key) return false;
+  dismissGate();
+  api.key(key.charCodeAt(0));
+  return true;
+}
+
 function say() {
   const text = lineEl.value.trim();
   if (!text) return;
+  if (runSayCommand(text)) {
+    lineEl.value = "";
+    return;
+  }
   dismissGate();
   api.say(text, 10);
   lineEl.value = "";
@@ -301,13 +337,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-faceBtn.addEventListener("click", () => {
-  dismissGate();
-  lain = !lain;
-  api.face(lain ? 1 : 0);
-  faceBtn.textContent = lain ? "лэйн" : "череп";
-  fit();
-});
+faceBtn.addEventListener("click", toggleFace);
 sayBtn.addEventListener("click", say);
 lineEl.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
@@ -334,11 +364,7 @@ window.addEventListener("keydown", (event) => {
   }
   if (key === "f" || key === "F") {
     event.preventDefault();
-    dismissGate();
-    lain = !lain;
-    api.face(lain ? 1 : 0);
-    faceBtn.textContent = lain ? "лэйн" : "череп";
-    fit();
+    toggleFace();
     return;
   }
   if ("vdmzavrVDMZAR".includes(key)) {
